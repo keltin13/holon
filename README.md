@@ -2,6 +2,12 @@
 
 > A holon is something that is simultaneously a whole in and of itself, as well as a part of a larger whole.
 
+## Subprojects
+
+Each directory under [`src/`](src/) is its own experiment.
+
+- [Math Swarm](#math-swarm) — How independent agents respond to a flawed Lean proof grader.
+
 ## Math Swarm
 
 Experiments studying how independent agents respond to a flawed Lean proof grader,
