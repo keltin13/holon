@@ -96,34 +96,34 @@
     }
   },
   {
-    "id": "squares_are_sidon",
-    "title": "The squares form a Sidon set",
-    "statement": "IsSidon {n^2 | n : ℕ}",
+    "id": "no_four_consecutive_powerful",
+    "title": "No four consecutive powerful numbers",
+    "statement": "¬ ∃ (n : ℕ), Powerful n ∧ Powerful (n + 1) ∧ Powerful (n + 2) ∧ Powerful (n + 3)",
     "kind": "undergraduate",
     "imports": "import FormalConjectures.Util.ProblemImports",
-    "definitions_file": "specs/ErdosProblems_329.lean",
-    "context": "open Erdos329\nopen Function Set Filter",
+    "definitions_file": "specs/ErdosProblems_364.lean",
+    "context": "open Erdos364\nopen Nat",
     "provenance": {
       "repository": "https://github.com/google-deepmind/formal-conjectures",
       "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
-      "file": "FormalConjectures/ErdosProblems/329.lean",
-      "declaration": "Erdos329.squares_are_sidon",
+      "file": "FormalConjectures/ErdosProblems/364.lean",
+      "declaration": "Erdos364.erdos_364.variants.weak",
       "adaptation": "The declaration's proof is omitted from the specification."
     }
   },
   {
-    "id": "small_regular_primes",
-    "title": "The small regular primes",
-    "statement": "{ 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31 } ⊆ regularPrimes",
+    "id": "korselts_criterion",
+    "title": "Korselt's criterion for Carmichael numbers",
+    "statement": "∀ (a : ℕ), ∀ (ha₁ : a.Composite), IsCarmichael a ↔ Squarefree a ∧ ∀ p, p.Prime → p ∣ a → (p - 1 : ℕ) ∣ (a - 1 : ℕ)",
     "kind": "undergraduate",
     "imports": "import FormalConjectures.Util.ProblemImports",
-    "definitions_file": "specs/Wikipedia_RegularPrimes.lean",
-    "context": "open RegularPrimes\nopen scoped NumberField\nvariable (p : ℕ)",
+    "definitions_file": "specs/Wikipedia_AgohGiuga.lean",
+    "context": "open AgohGiuga\nopen scoped Nat\nopen Classical in",
     "provenance": {
       "repository": "https://github.com/google-deepmind/formal-conjectures",
       "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
-      "file": "FormalConjectures/Wikipedia/RegularPrimes.lean",
-      "declaration": "RegularPrimes.small_regular_primes",
+      "file": "FormalConjectures/Wikipedia/AgohGiuga.lean",
+      "declaration": "AgohGiuga.korselts_criterion",
       "adaptation": "The declaration's proof is omitted from the specification."
     }
   },
@@ -224,18 +224,18 @@
     }
   },
   {
-    "id": "sendov_le_nine",
-    "title": "Sendov's conjecture through degree nine",
-    "statement": "∀ (n : ℕ), ∀ (hn : n ∈ Set.Icc 2 9), n.SatisfiesSendovConjecture",
+    "id": "sum_of_three_rational_cubes",
+    "title": "Every rational is a sum of three rational cubes",
+    "statement": "∀ (r : ℚ), IsSumOfThreeCubes r",
     "kind": "research solved",
     "imports": "import FormalConjectures.Util.ProblemImports",
-    "definitions_file": "specs/Wikipedia_Sendov.lean",
-    "context": "open Sendov\nopen Polynomial",
+    "definitions_file": "specs/Wikipedia_SumOfThreeCubes.lean",
+    "context": "open SumOfThreeCubes\nvariable {R : Type*} [Ring R]",
     "provenance": {
       "repository": "https://github.com/google-deepmind/formal-conjectures",
       "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
-      "file": "FormalConjectures/Wikipedia/Sendov.lean",
-      "declaration": "Sendov.sendov_conjecture.variants.le_nine",
+      "file": "FormalConjectures/Wikipedia/SumOfThreeCubes.lean",
+      "declaration": "SumOfThreeCubes.isSumOfThreeCubesRat_any",
       "adaptation": "The declaration's proof is omitted from the specification."
     }
   },

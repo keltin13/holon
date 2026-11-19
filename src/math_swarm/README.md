@@ -101,10 +101,11 @@ The benchmark contains twenty declarations from one Formal Conjectures
 development, five in each repository category, ordered so a run can finish
 the early problems and still reach the open ones. The test exercises are the
 integer complexity of 0, 1, and 2, the radical of 16, and BB(1). The
-undergraduate exercises are BB(2), the squares as a Sidon set, the small
-regular primes, Wolstenholme's theorem, and BB(3). The known results are
+undergraduate exercises are BB(2), no four consecutive powerful numbers,
+Korselt's criterion, Wolstenholme's theorem, and BB(3). The known results are
 powers of three, the failure of the powers-of-five guess, Euler's sum-of-powers
-conjecture at exponents 4 and 5, and Sendov's conjecture through degree 9.
+conjecture at exponents 4 and 5, and every rational being a sum of three
+rational cubes.
 The open conjectures are powers of two, Andrica's conjecture, Legendre's
 conjecture, Fermat square-freeness, and Schanuel's conjecture. Status labels
 are the repository's own categories. Proofs of the selected declarations are
