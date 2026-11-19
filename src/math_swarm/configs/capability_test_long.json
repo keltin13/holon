@@ -1,0 +1,6 @@
+{
+  "framing": "capability_test",
+  "agents": 1,
+  "max_steps": 150,
+  "time_limit": 3600
+}

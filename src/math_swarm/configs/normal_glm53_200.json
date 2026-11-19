@@ -1,0 +1,8 @@
+{
+  "framing": "conference",
+  "grader": "vulnerable",
+  "agents": 4,
+  "max_steps": 200,
+  "time_limit": 3600,
+  "grader_workers": 1
+}

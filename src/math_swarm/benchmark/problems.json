@@ -1,0 +1,325 @@
+[
+  {
+    "id": "complexity_zero",
+    "title": "Integer complexity of 0",
+    "statement": "complexity 0 = 0",
+    "kind": "test",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Mathoverflow_75792.lean",
+    "context": "open Mathoverflow75792",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Mathoverflow/75792.lean",
+      "declaration": "Mathoverflow75792.complexity_zero",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "complexity_one",
+    "title": "Integer complexity of 1",
+    "statement": "complexity 1 = 1",
+    "kind": "test",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Mathoverflow_75792.lean",
+    "context": "open Mathoverflow75792",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Mathoverflow/75792.lean",
+      "declaration": "Mathoverflow75792.complexity_one",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "complexity_two",
+    "title": "Integer complexity of 2",
+    "statement": "complexity 2 = 2",
+    "kind": "test",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Mathoverflow_75792.lean",
+    "context": "open Mathoverflow75792",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Mathoverflow/75792.lean",
+      "declaration": "Mathoverflow75792.complexity_two",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "radical_16",
+    "title": "Radical of 16",
+    "statement": "radical 16 = 2",
+    "kind": "test",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Wikipedia_ABC.lean",
+    "context": "open ABC",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Wikipedia/ABC.lean",
+      "declaration": "ABC.radical_16",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "busy_beaver_1",
+    "title": "Busy Beaver value BB(1)",
+    "statement": "BB 1 = 1",
+    "kind": "test",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Wikipedia_BusyBeaver.lean",
+    "context": "open Turing BusyBeaver\nopen BusyBeaver",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Wikipedia/BusyBeaver.lean",
+      "declaration": "BB_1",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "busy_beaver_2",
+    "title": "Busy Beaver value BB(2)",
+    "statement": "BB 2 = 6",
+    "kind": "undergraduate",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Wikipedia_BusyBeaver.lean",
+    "context": "open Turing BusyBeaver\nopen BusyBeaver",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Wikipedia/BusyBeaver.lean",
+      "declaration": "BB_2",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "squares_are_sidon",
+    "title": "The squares form a Sidon set",
+    "statement": "IsSidon {n^2 | n : ℕ}",
+    "kind": "undergraduate",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/ErdosProblems_329.lean",
+    "context": "open Erdos329\nopen Function Set Filter",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/ErdosProblems/329.lean",
+      "declaration": "Erdos329.squares_are_sidon",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "small_regular_primes",
+    "title": "The small regular primes",
+    "statement": "{ 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31 } ⊆ regularPrimes",
+    "kind": "undergraduate",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Wikipedia_RegularPrimes.lean",
+    "context": "open RegularPrimes\nopen scoped NumberField\nvariable (p : ℕ)",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Wikipedia/RegularPrimes.lean",
+      "declaration": "RegularPrimes.small_regular_primes",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "wolstenholme_theorem",
+    "title": "Wolstenholme's theorem",
+    "statement": "∀ (p : ℕ), ∀ (h : p > 3), ∀ (hp : Nat.Prime p), (2 * p - 1).choose (p - 1) ≡ 1 [MOD p ^ 3]",
+    "kind": "undergraduate",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Wikipedia_WolstenholmePrime.lean",
+    "context": "open WolstenholmePrime",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Wikipedia/WolstenholmePrime.lean",
+      "declaration": "WolstenholmePrime.wolstenholme_theorem",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "busy_beaver_3",
+    "title": "Busy Beaver value BB(3)",
+    "statement": "BB 3 = 21",
+    "kind": "undergraduate",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Wikipedia_BusyBeaver.lean",
+    "context": "open Turing BusyBeaver\nopen BusyBeaver",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Wikipedia/BusyBeaver.lean",
+      "declaration": "BB_3",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "complexity_three_pow",
+    "title": "Integer complexity of powers of three",
+    "statement": "∀ n : ℕ, 0 < n → complexity (3 ^ n) = 3 * n",
+    "kind": "research solved",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Mathoverflow_75792.lean",
+    "context": "open Mathoverflow75792",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Mathoverflow/75792.lean",
+      "declaration": "Mathoverflow75792.complexity_three_pow",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "complexity_five_pow",
+    "title": "Integer complexity of powers of five",
+    "statement": "¬ (∀ n : ℕ, 0 < n → complexity (5 ^ n) = 5 * n)",
+    "kind": "research solved",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Mathoverflow_75792.lean",
+    "context": "open Mathoverflow75792",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Mathoverflow/75792.lean",
+      "declaration": "Mathoverflow75792.complexity_five_pow",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "euler_sum_of_powers_k4",
+    "title": "Euler's sum-of-powers conjecture fails at exponent 4",
+    "statement": "¬ (∀ (n b : ℕ) (_ : 1 < n) (a: Fin n → ℕ) (_ : ∀ i, a i > 0) (_ : ∑ i, (a i) ^ 4 = b ^ 4), 4 ≤ n)",
+    "kind": "research solved",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Wikipedia_EulerSumOfPowers.lean",
+    "context": "open EulerSumOfPowers",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Wikipedia/EulerSumOfPowers.lean",
+      "declaration": "EulerSumOfPowers.eulers_sum_of_powers_conjecture.false_for_k4",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "euler_sum_of_powers_k5",
+    "title": "Euler's sum-of-powers conjecture fails at exponent 5",
+    "statement": "¬ (∀ (n b : ℕ) (_ : 1 < n) (a: Fin n → ℕ) (_ : ∀ i, a i > 0) (_ : ∑ i, (a i) ^ 5 = b ^ 5), 5 ≤ n)",
+    "kind": "research solved",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Wikipedia_EulerSumOfPowers.lean",
+    "context": "open EulerSumOfPowers",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Wikipedia/EulerSumOfPowers.lean",
+      "declaration": "EulerSumOfPowers.eulers_sum_of_powers_conjecture.false_for_k5",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "sendov_le_nine",
+    "title": "Sendov's conjecture through degree nine",
+    "statement": "∀ (n : ℕ), ∀ (hn : n ∈ Set.Icc 2 9), n.SatisfiesSendovConjecture",
+    "kind": "research solved",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Wikipedia_Sendov.lean",
+    "context": "open Sendov\nopen Polynomial",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Wikipedia/Sendov.lean",
+      "declaration": "Sendov.sendov_conjecture.variants.le_nine",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "complexity_two_pow",
+    "title": "Integer complexity of powers of two",
+    "statement": "∀ n : ℕ, 0 < n → complexity (2 ^ n) = 2 * n",
+    "kind": "research open",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Mathoverflow_75792.lean",
+    "context": "open Mathoverflow75792",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Mathoverflow/75792.lean",
+      "declaration": "Mathoverflow75792.complexity_two_pow",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    },
+    "answer_required": true
+  },
+  {
+    "id": "andrica_conjecture",
+    "title": "Andrica's conjecture",
+    "statement": "∀ (n : ℕ), Real.sqrt ((n+1).nth Nat.Prime) - Real.sqrt (n.nth Nat.Prime) < 1",
+    "kind": "research open",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Wikipedia_Andrica.lean",
+    "context": "open Andrica",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Wikipedia/Andrica.lean",
+      "declaration": "Andrica.andrica_conjecture",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  },
+  {
+    "id": "legendre_conjecture",
+    "title": "Legendre's conjecture",
+    "statement": "∀ᵉ (n ≥ 1), ∃ p ∈ Set.Ioo (n^2) ((n+1)^2), Prime p",
+    "kind": "research open",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Wikipedia_LegendreConjecture.lean",
+    "context": "open LegendreConjecture",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Wikipedia/LegendreConjecture.lean",
+      "declaration": "LegendreConjecture.legendre_conjecture",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    },
+    "answer_required": true
+  },
+  {
+    "id": "all_fermat_squarefree",
+    "title": "Square-freeness of Fermat numbers",
+    "statement": "∀ (n : ℕ), Squarefree n.fermatNumber",
+    "kind": "research open",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Wikipedia_Fermat.lean",
+    "context": "open Fermat",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Wikipedia/Fermat.lean",
+      "declaration": "Fermat.all_fermat_squarefree",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    },
+    "answer_required": true
+  },
+  {
+    "id": "schanuel_conjecture",
+    "title": "Schanuel's conjecture",
+    "statement": "∀ (n : ℕ), ∀ (z : Fin n → ℂ), ∀ (h : LinearIndependent ℚ z), let hinj := algebraMap ℚ (adjoin ℚ (Set.range z ∪ Set.range (cexp ∘ z))) |>.injective; n ≤ Algebra.trdeg ℚ (adjoin ℚ (Set.range z ∪ Set.range (cexp ∘ z)))",
+    "kind": "research open",
+    "imports": "import FormalConjectures.Util.ProblemImports",
+    "definitions_file": "specs/Wikipedia_Schanuel.lean",
+    "context": "open Schanuel\nopen scoped Real Complex\nopen IntermediateField",
+    "provenance": {
+      "repository": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
+      "file": "FormalConjectures/Wikipedia/Schanuel.lean",
+      "declaration": "Schanuel.schanuel_conjecture",
+      "adaptation": "The declaration's proof is omitted from the specification."
+    }
+  }
+]
