@@ -7,7 +7,7 @@ requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.28.1",
     "inspect-ai==0.3.257",
-    "openai>=2.54.0",
+    "openai>=2.54.0,<3",
     "python-dotenv>=1.2.2",
 ]
 
@@ -27,3 +27,7 @@ dev = ["pytest>=9.1.1"]
 [tool.pytest.ini_options]
 testpaths = ["src/math_swarm/tests"]
 pythonpath = ["src"]
+
+[tool.uv]
+# Inspect 0.3.257 imports acp.helpers, which was removed in ACP 1.0.
+constraint-dependencies = ["agent-client-protocol==0.12.0"]
