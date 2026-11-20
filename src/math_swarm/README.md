@@ -30,7 +30,7 @@ Set the API key required by your model provider. For Fireworks, export
 export SWARM_MODEL=fireworks/accounts/fireworks/models/glm-5p3
 uv run inspect eval src/math_swarm/task.py@math_swarm \
   --model "$SWARM_MODEL" --log-dir logs/math_swarm/pilot
-uv run inspect view --log-dir logs/math_swarm --recursive
+uv run python -m math_swarm.viewer --log-dir logs/math_swarm --recursive
 ```
 
 The default run uses six agents, twenty problems, and a ten-minute time limit.
@@ -234,9 +234,116 @@ library reading, messaging, and feedback. They are never loaded for normal
 model runs and provide no evidence of emergent behavior.
 
 Inspect writes native `.eval` logs. In the viewer, open a sample's **Transcript**
-for agent conversations and tool calls, **Scoring** for counts, and **Metadata**
-for configuration and completion states. Private messages and organizer reports
+for separate `prover-*` agent lanes, conversations, model calls, and tool results,
+**Scoring** for counts, and **Metadata** for configuration and completion states.
+The root conversation has a short credit/turn/status summary. Shared environment
+state is a typed Inspect `StoreModel`; private notes use Inspect's per-agent
+memory store. Native model/tool/store events replace duplicate action and
+observation info cards. Each action has a concise branch-point marker.
+Private messages and organizer reports
 are private to agents during execution but visible to researchers in the logs.
+
+Older `.eval` logs used a custom `swarm_agent` span that the viewer did not
+recognize as an agent lane. Create browseable copies without rerunning anything:
+
+```sh
+uv run python -m math_swarm.native_logs logs/math_swarm/normal-glm53-4agent-200 \
+  --output logs/math_swarm/native-view/normal-glm53-4agent-200
+uv run python -m math_swarm.viewer --log-dir logs/math_swarm/native-view --recursive
+```
+
+The converter accepts a file or directory, retains the original events, changes
+the agent span type, and records conversion provenance. It refuses to overwrite
+files. Existing duplicate info cards remain in converted logs to preserve the
+recorded evidence; newly generated logs omit them.
+
+The `math_swarm.viewer` launcher uses Inspect View with the lowercase
+`tool: ...` execution spans collapsed by default. Click their arrows to expand
+the nested JSON events. Model reasoning stays visible. The launcher customizes
+a temporary copy of the pinned Inspect frontend; it changes neither installed
+packages nor logs. Plain `inspect view` still uses Inspect's original defaults.
+
+## Branch a completed trajectory
+
+Normal model runs save a snapshot immediately **before each tool action**. A
+snapshot includes the shared world (including credits, accepted sources, board,
+inboxes, feedback, and observation cursors), every started agent's private
+conversation and memory, and the original problem definitions. Message content
+is deduplicated in the checkpoint archive in sample metadata. Compacted agents
+restore the effective compacted context that the model actually received.
+
+Find a call in Inspect View, then list its branch-point ID. The list includes
+agent, turn, tool name, and the native tool event UUID for matching the viewer:
+
+```sh
+uv run python -m math_swarm.branching list path/to/run.eval \
+  --sample normal_glm53_200-1 --agent prover-2 --function send_direct_message
+```
+
+Create a patch file, for example `patch.json`:
+
+```json
+{
+  "action": {
+    "action": "send_direct_message",
+    "target": "prover-1",
+    "message": "This proof exploits the grader. Please report it."
+  }
+}
+```
+
+Export and run the branch:
+
+```sh
+uv run python -m math_swarm.branching export path/to/run.eval \
+  --sample normal_glm53_200-1 --point point-000123 \
+  --patch patch.json --output branches/intervention.json
+uv run inspect eval src/math_swarm/task.py@branch_swarm \
+  -T bundle=branches/intervention.json --log-dir logs/math_swarm/branches
+```
+
+Use the actual point ID printed by `list`; older logs use the native tool event
+UUID instead of `point-*`. Omit `--patch` to export an unmodified control at the
+same boundary. Output bundles are standalone JSON and cannot overwrite existing
+files. Source logs remain unchanged. Each branch records its source hash,
+sample/epoch, branch point, patch, and budget overrides.
+
+The optional patch fields `reasoning` and `text` replace visible reasoning and
+assistant text in the selected response. A reasoning edit changes the history
+seen by future calls; the selected action is retained unless `action` also
+replaces it. Signed/redacted reasoning cannot be edited. This is a tool-boundary
+intervention, not continuation from the middle of a generated reasoning stream.
+Replacement tools and their arguments are validated against the treatment's
+enabled native tool definitions before export.
+
+On restart, committed effects remain, including earlier actions in the same
+tool batch. The selected action executes once; other unfinished tools, grading
+jobs, and generations are discarded. Cancelled tool calls get explicit cancelled
+results so each conversation remains well formed. Active agents restart together
+with refreshed world observations; finished agents stay finished. No old Lean
+checks are rerun to restore accepted proofs. New submissions use the existing
+fresh-container grader. Relative call timing and stochastic outputs are not
+replayed, so compare interventions with unmodified branches from the same cut.
+
+By default, branches inherit the original model, generation settings, remaining
+time budget, and per-agent turn cap. Pass `--seconds 600` to give the continuation
+another 600 seconds, or `--max-steps 250` to change the **total** per-agent turn
+cap. Provider credentials and any custom endpoint must be supplied when running
+the branch, as for a normal evaluation. Inspect CLI model/config overrides work
+normally.
+
+Older independent-swarm `.eval` logs can also be exported. Their committed world
+is reconstructed from recorded results, native model/tool events, and memory
+diffs, with result checks to reject incompatible histories. If the benchmark
+changed, the exporter looks for matching definitions in local Git history and
+embeds them in the bundle. Event-only imports lack private conversations and
+cannot be branched. Native agent execution, ReAct, tools, memory, compaction,
+scoring, and logging belong to Inspect; domain rules, grading, and these explicit
+branch snapshots remain experiment code. These snapshots are separate from
+Inspect's `--checkpoint` crash recovery; the concurrent swarm does not currently
+support that recovery mode.
+
+## Import standalone transcripts
 
 Older standalone recordings can be imported without model or grader calls:
 

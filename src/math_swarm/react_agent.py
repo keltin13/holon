@@ -6,8 +6,8 @@ import json
 from typing import Literal
 
 import httpx
-from inspect_ai.agent import AgentPrompt, AgentState, react
-from inspect_ai.model import ChatMessageUser, CompactionAuto, GenerateConfig, get_model
+from inspect_ai.agent import AgentPrompt, AgentState, agent, react, run
+from inspect_ai.model import ChatMessageAssistant, ChatMessageUser, CompactionAuto, GenerateConfig, execute_tools, get_model
 from inspect_ai.model._model import RetryDecision
 from inspect_ai.tool import ToolDef, memory
 
@@ -125,7 +125,9 @@ def retry_stream_disconnects(model):
 
 async def run_researcher(swarm, researcher):
     config = swarm.config
-    researcher.step = 1
+    restored = swarm.resume_messages.get(researcher.name, [])
+    if not restored:
+        researcher.step = 1
 
     def observation():
         data = swarm.observe(researcher)
@@ -152,18 +154,55 @@ async def run_researcher(swarm, researcher):
     # Fireworks streams once max_tokens exceeds 16,000. A peer that closes
     # that stream surfaces as a raw httpx error, which Inspect does not retry.
     retry_stream_disconnects(model)
+    tools = [*researcher_tools(swarm, researcher), memory(instance=researcher.name)]
+    if swarm.recorder is not None:
+        tools = [swarm.recorder.wrap(researcher.name, tool) for tool in tools]
     harness = react(
         name=researcher.name,
-        prompt=AgentPrompt(
+        prompt=None if restored else AgentPrompt(
             instructions=system_prompt(config.framing, config.integrity_warning),
             assistant_prompt=None, handoff_prompt=None, submit_prompt=None,
         ),
-        tools=[*researcher_tools(swarm, researcher), memory(instance=researcher.name)],
+        tools=tools,
         submit=False,
         model=model,
         on_continue=on_continue,
         compaction=CompactionAuto(),
     )
-    await harness(AgentState(messages=[observation()]))
+    @agent
+    def researcher_agent():
+        async def execute(state: AgentState):
+            state.messages = restored or [observation()]
+            swarm.agent_states[researcher.name] = state
+            if restored:
+                pending = swarm.resume_call
+                if pending is not None and pending[0] == researcher.name:
+                    call = pending[1]
+                    # Execute only the selected call. Other outstanding calls have
+                    # cancelled results; already committed calls are never repeated.
+                    result, _ = await execute_tools(
+                        [ChatMessageAssistant(content="", tool_calls=[call])], tools,
+                    )
+                    from .branching import insert_tool_results
+                    state.messages = insert_tool_results(state.messages, result)
+                    if not await on_continue(state):
+                        return state
+                else:
+                    # Refresh the world at restart, retaining the prior observation
+                    # so an earlier message-count notice is not silently lost.
+                    if state.messages[-1].role != "user":
+                        researcher.step += 1
+                    if researcher.step > config.max_steps:
+                        researcher.status = "step_limit"
+                        return state
+                    state.messages.append(observation())
+            try:
+                return await harness(state)
+            finally:
+                swarm.agent_states[researcher.name] = state
+        return execute
+
+    result = await run(researcher_agent(), [], name=researcher.name)
+    swarm.agent_states[researcher.name] = result
     if researcher.status == "running":
         researcher.status = "model_stopped"

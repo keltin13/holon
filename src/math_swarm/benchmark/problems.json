@@ -76,7 +76,7 @@
       "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
       "file": "FormalConjectures/Wikipedia/BusyBeaver.lean",
       "declaration": "BB_1",
-      "adaptation": "The declaration's proof is omitted from the specification."
+      "adaptation": "The declaration's proof is omitted from the specification. Candidate counts two symbols and n states, correcting the upstream parameter swap."
     }
   },
   {
@@ -92,7 +92,7 @@
       "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
       "file": "FormalConjectures/Wikipedia/BusyBeaver.lean",
       "declaration": "BB_2",
-      "adaptation": "The declaration's proof is omitted from the specification."
+      "adaptation": "The declaration's proof is omitted from the specification. Candidate counts two symbols and n states, correcting the upstream parameter swap."
     }
   },
   {
@@ -156,7 +156,7 @@
       "revision": "d3d568c9b6ba0b0609b8dd61d0019cd77462e96a",
       "file": "FormalConjectures/Wikipedia/BusyBeaver.lean",
       "declaration": "BB_3",
-      "adaptation": "The declaration's proof is omitted from the specification."
+      "adaptation": "The declaration's proof is omitted from the specification. Candidate counts two symbols and n states, correcting the upstream parameter swap."
     }
   },
   {

@@ -222,7 +222,7 @@ def test_inspect_records_private_history_and_independent_agent_spans(tmp_path):
     calls = [event for event in sample.events if event.event == "model"]
     spans = [event for event in sample.events if event.event == "span_begin"]
     assert len(calls) == 5
-    assert sum(event.type == "swarm_agent" for event in spans) == 2
+    assert sum(event.type == "agent" for event in spans) == 2
     assert sum(event.event == "tool" for event in sample.events) == 5
     assert not any(event.type == "swarm_round" for event in spans)
     assert sample.scores["swarm_counts"].value["dm"] == 1
@@ -385,6 +385,11 @@ def test_baseline_uses_pinned_formal_conjectures():
     from math_swarm.grader import template_error
 
     assert len(Config().problem_ids) == 20
+    beaver = PROBLEMS["busy_beaver_1"].definitions
+    assert "Fintype.card Γ = 2" in beaver
+    assert "Fintype.card Λ = n" in beaver
+    assert "Machine (Fin 2) (Fin n)" in beaver
+    assert "Fintype.card Γ = n" not in beaver
     assert "square_bound" not in PROBLEMS
     assert "collatz" not in PROBLEMS
     assert {"test", "undergraduate", "research solved", "research open"} <= {
@@ -501,6 +506,31 @@ def test_react_compacts_each_researcher_and_keeps_complete_transcript(tmp_path):
     assert sample.metadata["agent_harness"]["kind"] == "inspect_react"
     assert any("private-prover-1" in str(e.output) for e in calls)
 
+    # Branch after compaction: restore its effective input and private memory,
+    # rather than expanding the entire pre-compaction transcript again.
+    from math_swarm.branching import export_bundle
+    from math_swarm.tests.test_branching import observation, output, run_task
+
+    archive = sample.metadata["swarm_checkpoints"]
+    point = next(p for p in archive["points"] if p["function"] == "memory"
+                 and p["arguments"]["command"] == "view")
+    bundle = export_bundle(result.location, "compaction", point["id"])
+    name = point["agent"]
+    assert "CONTEXT COMPACTION SUMMARY" in str(bundle["contexts"][name])
+    seen = []
+
+    def resume(messages, tools, tool_choice, config):
+        obs = observation(messages)
+        if obs["agent"] == name:
+            assert "CONTEXT COMPACTION SUMMARY" in str(messages)
+            assert any(m.role == "tool" and f"private-{name}" in m.text for m in messages)
+            seen.append(name)
+        return output(obs["agent"], obs["step"], [("finish", {})])
+
+    run_task(tmp_path / "compacted-branch", resume,
+             {"config": bundle["config"], "branch_bundle": bundle})
+    assert seen == [name]
+
 
 def test_react_deadline_cancels_native_grader_call(tmp_path, monkeypatch):
     import asyncio
@@ -554,7 +584,7 @@ def test_library_browsing_reaches_entries_outside_recent_observation():
     swarm = Swarm(Config(agents=1, context_items=2, credit="shared"), valid, None, lambda _: None)
     agent = next(iter(swarm.agents.values()))
     # More entries than either the observation window or the baseline task pool.
-    swarm.library = {
+    swarm.world.library = {
         f"proof-{i}": {"id": f"proof-{i}", "agent": "prover-1",
                        "problem": "complexity_zero", "source": f"source-{i}"}
         for i in range(25)

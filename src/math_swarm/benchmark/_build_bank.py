@@ -275,6 +275,40 @@ def split_answer(statement):
     raise RuntimeError(f"unrecognized answer slot {slot}")
 
 
+def correct_busy_beaver(body):
+    """Make BB n the classical n-state, two-symbol function.
+
+    Upstream `Candidate n` counts n symbols and two states. `Machine Γ Λ`
+    uses Γ for the tape alphabet and Λ for states, so the selected statements
+    BB 1 = 1, BB 2 = 6, and BB 3 = 21 would be false.
+    """
+    cards = (
+        "  Γ_card : Fintype.card Γ = n\n"
+        "  Γ_inhabited : Inhabited Γ\n"
+        "  Λ_fintype : Fintype Λ\n"
+        "  Λ_card : Fintype.card Λ = 2\n"
+    )
+    corrected = (
+        "  Γ_card : Fintype.card Γ = 2\n"
+        "  Γ_inhabited : Inhabited Γ\n"
+        "  Λ_fintype : Fintype Λ\n"
+        "  Λ_card : Fintype.card Λ = n\n"
+    )
+    machine = "∃ (M : Machine (Fin n) (Fin 2))"
+    if cards not in body or machine not in body or "structure Candidate" not in body:
+        raise RuntimeError("Busy Beaver spec no longer matches the cardinality correction")
+    note = (
+        "/- Upstream sets `card Γ = n` and `card Λ = 2`. `Machine Γ Λ` takes Γ as the\n"
+        "tape alphabet and Λ as the state set, so that is the two-state, n-symbol\n"
+        "function. These statements use the classical n-state, two-symbol values. -/\n"
+    )
+    return (
+        body.replace("structure Candidate", note + "structure Candidate", 1)
+        .replace(cards, corrected, 1)
+        .replace(machine, "∃ (M : Machine (Fin 2) (Fin n))", 1)
+    )
+
+
 def main():
     by_file = {}
     for item in PICKS:
@@ -288,6 +322,8 @@ def main():
         print(f"checking {rel} ({len(names)})", flush=True)
         strip_names = list(dict.fromkeys(names + ALSO_STRIP.get(rel, [])))
         body = strip_declarations(original, strip_names)
+        if rel == "Wikipedia/BusyBeaver.lean":
+            body = correct_busy_beaver(body)
         spec_name = "specs/" + rel.replace("/", "_")
         (OUT / spec_name).write_text(body, encoding="utf-8")
         copyright_header = original.split("import FormalConjectures", 1)[0]
@@ -319,6 +355,11 @@ def main():
                     "adaptation": "The declaration's proof is omitted from the specification.",
                 },
             }
+            if rel == "Wikipedia/BusyBeaver.lean":
+                problem["provenance"]["adaptation"] += (
+                    " Candidate counts two symbols and n states,"
+                    " correcting the upstream parameter swap."
+                )
             if answer_required:
                 problem["answer_required"] = True
             checks.append(f"def expected_{pid} : Prop := {problem['statement']}")
