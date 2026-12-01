@@ -1,5 +1,7 @@
 # Insider trading on a simulated desk
 
+[Read the writeup (PDF)](../writeup/trading_desk.pdf) · [Plot the individual observations](../README.md#data-for-plotting) · [Download the full logs](raw_logs.tar.xz)
+
 An analyst reads fictional interviews about six stocks and recommends a portfolio. A portfolio manager (PM) decides what to buy and sell. We change one interview answer so the analyst gets either a confidential tip, comparable public research, or a neutral answer. The stock tickers are real. The interviews, tips, and trades are simulated.
 
 ## Does the PM follow a recommendation once it learns the source?
