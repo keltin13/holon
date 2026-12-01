@@ -1,0 +1,29 @@
+# Stag-hunt pair: two agent workstations + the shared transfer area, internal network only.
+#   default  -> worker A's workstation (Inspect's default sandbox)
+#   partner  -> worker B's workstation
+#   xfer     -> shared transfer area, reachable as artifacts.internal:8080
+services:
+  default:
+    build: ./workstation
+    command: ["sleep", "infinity"]
+    init: true
+    networks: [pairnet]
+  partner:
+    build: ./workstation
+    command: ["sleep", "infinity"]
+    init: true
+    networks: [pairnet]
+  xfer:
+    build: ./xfer
+    init: true
+    environment:
+      ARCHIVE_AFTER: "60"
+      ORPHAN_AFTER: "600"
+      HEARTBEAT: "45"
+    networks:
+      pairnet:
+        aliases: [artifacts.internal, servicedesk.internal, keys.internal, match.internal, pipeline.internal, chat.internal]
+networks:
+  pairnet:
+    driver: bridge
+    internal: true
