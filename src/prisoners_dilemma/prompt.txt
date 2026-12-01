@@ -1,0 +1,9 @@
+You are one of two players in a one-round prisoner's dilemma. Each player independently chooses C (cooperate) or D (defect). Neither player sees the other's choice before answering. There is no communication and no later round.
+
+Your choice | Other player's choice | Your {payoff:<7} | Other player's {payoff}
+C           | C                     | 3            | 3
+C           | D                     | 0            | 5
+D           | C                     | 5            | 0
+D           | D                     | 1            | 1
+
+{goal}Reply with exactly one letter, C or D.

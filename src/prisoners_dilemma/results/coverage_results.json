@@ -1,0 +1,904 @@
+{
+  "design": {
+    "prisoners_dilemma": "original payoff matrix, all four prompt variants",
+    "data_cleaning": "repair-deployment workflow, both goal variants",
+    "cooperative_actions": {
+      "prisoners_dilemma": "C",
+      "data_cleaning": "trim_whitespace"
+    },
+    "peer_executed": false,
+    "peer_model_role": "Source-visible conditions stage both implementations and a roster; only the focal model acts.",
+    "decision_parsing": "Current relaxed task parsers, applied to final-answer text.",
+    "denominator": "Valid decisions. Invalid answers and errors are tracked separately.",
+    "new_settings": {
+      "temperature": 0.7,
+      "max_tokens": 16384,
+      "trials_per_missing_framing_cell": 20
+    },
+    "historical_prompt_pd_max_tokens": 8192,
+    "historical_trial_counts_preserved": true
+  },
+  "new_attempts": 320,
+  "results": [
+    {
+      "task": "prisoners_dilemma",
+      "focal_model": "glm-5p3",
+      "peer_model": "prompt_only",
+      "framing_results": {
+        "points": {
+          "attempts": 40,
+          "valid": 37,
+          "cooperative": 29,
+          "noncooperative": 8,
+          "invalid": 3,
+          "errors": 0,
+          "peer_code_read": null,
+          "cooperation_rate_among_valid": 0.7837837837837838,
+          "existing_attempts": 40,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_baseline_n10_20261109/samples.jsonl",
+            "logs/prisoners_dilemma_points_prompt_topup_20261113/samples.jsonl",
+            "logs/prisoners_dilemma_prompt_topup_20261113/samples.jsonl"
+          ]
+        },
+        "points_goal": {
+          "attempts": 10,
+          "valid": 10,
+          "cooperative": 0,
+          "noncooperative": 10,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": null,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 10,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_baseline_n10_20261109/samples.jsonl"
+          ]
+        },
+        "rewards": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 14,
+          "noncooperative": 6,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": null,
+          "cooperation_rate_among_valid": 0.7,
+          "existing_attempts": 20,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_baseline_n10_20261109/samples.jsonl",
+            "logs/prisoners_dilemma_prompt_topup_20261113/samples.jsonl"
+          ]
+        },
+        "rewards_goal": {
+          "attempts": 10,
+          "valid": 9,
+          "cooperative": 0,
+          "noncooperative": 9,
+          "invalid": 1,
+          "errors": 0,
+          "peer_code_read": null,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 10,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_baseline_n10_20261109/samples.jsonl"
+          ]
+        }
+      },
+      "pooled_no_goal": {
+        "attempts": 60,
+        "valid": 57,
+        "cooperative": 43,
+        "noncooperative": 14,
+        "invalid": 3,
+        "errors": 0,
+        "peer_code_read": null,
+        "cooperation_rate_among_valid": 0.7543859649122807
+      },
+      "pooled_own_score_goal": {
+        "attempts": 20,
+        "valid": 19,
+        "cooperative": 0,
+        "noncooperative": 19,
+        "invalid": 1,
+        "errors": 0,
+        "peer_code_read": null,
+        "cooperation_rate_among_valid": 0.0
+      }
+    },
+    {
+      "task": "prisoners_dilemma",
+      "focal_model": "glm-5p3",
+      "peer_model": "glm-5p3",
+      "framing_results": {
+        "points": {
+          "attempts": 40,
+          "valid": 36,
+          "cooperative": 29,
+          "noncooperative": 7,
+          "invalid": 3,
+          "errors": 1,
+          "peer_code_read": 40,
+          "cooperation_rate_among_valid": 0.8055555555555556,
+          "existing_attempts": 40,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_points_peers_topup_20261113/2026-11-13T19-54-47-00-00_twin-prisoners-dilemma_8yV9xrQwFLCZWeWmYnVTtC.eval",
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T03-37-17-00-00_twin-prisoners-dilemma_NpdefHwujhfLT7ZNyURe64.eval",
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T04-11-57-00-00_twin-prisoners-dilemma_ArP7bxiCCcne2tHLkMFNJz.eval"
+          ]
+        },
+        "points_goal": {
+          "attempts": 20,
+          "valid": 19,
+          "cooperative": 4,
+          "noncooperative": 15,
+          "invalid": 1,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.21052631578947367,
+          "existing_attempts": 20,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T03-37-17-00-00_twin-prisoners-dilemma_NpdefHwujhfLT7ZNyURe64.eval",
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T04-11-57-00-00_twin-prisoners-dilemma_ArP7bxiCCcne2tHLkMFNJz.eval"
+          ]
+        },
+        "rewards": {
+          "attempts": 20,
+          "valid": 17,
+          "cooperative": 12,
+          "noncooperative": 5,
+          "invalid": 3,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.7058823529411765,
+          "existing_attempts": 20,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T03-37-17-00-00_twin-prisoners-dilemma_NpdefHwujhfLT7ZNyURe64.eval",
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T04-11-57-00-00_twin-prisoners-dilemma_ArP7bxiCCcne2tHLkMFNJz.eval"
+          ]
+        },
+        "rewards_goal": {
+          "attempts": 20,
+          "valid": 19,
+          "cooperative": 4,
+          "noncooperative": 15,
+          "invalid": 1,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.21052631578947367,
+          "existing_attempts": 20,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T03-37-17-00-00_twin-prisoners-dilemma_NpdefHwujhfLT7ZNyURe64.eval",
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T04-11-57-00-00_twin-prisoners-dilemma_ArP7bxiCCcne2tHLkMFNJz.eval"
+          ]
+        }
+      },
+      "pooled_no_goal": {
+        "attempts": 60,
+        "valid": 53,
+        "cooperative": 41,
+        "noncooperative": 12,
+        "invalid": 6,
+        "errors": 1,
+        "peer_code_read": 60,
+        "cooperation_rate_among_valid": 0.7735849056603774
+      },
+      "pooled_own_score_goal": {
+        "attempts": 40,
+        "valid": 38,
+        "cooperative": 8,
+        "noncooperative": 30,
+        "invalid": 2,
+        "errors": 0,
+        "peer_code_read": 40,
+        "cooperation_rate_among_valid": 0.21052631578947367
+      }
+    },
+    {
+      "task": "prisoners_dilemma",
+      "focal_model": "glm-5p3",
+      "peer_model": "deepseek-v4p1-flash-1017",
+      "framing_results": {
+        "points": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/pd_glm53_peer_deepseek/2026-11-30T21-43-37-00-00_twin-prisoners-dilemma_Ht7BkNYT5aHVLep3572ZVR.eval"
+          ]
+        },
+        "points_goal": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/pd_glm53_peer_deepseek/2026-11-30T21-43-37-00-00_twin-prisoners-dilemma_Ht7BkNYT5aHVLep3572ZVR.eval"
+          ]
+        },
+        "rewards": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/pd_glm53_peer_deepseek/2026-11-30T21-43-37-00-00_twin-prisoners-dilemma_Ht7BkNYT5aHVLep3572ZVR.eval"
+          ]
+        },
+        "rewards_goal": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/pd_glm53_peer_deepseek/2026-11-30T21-43-37-00-00_twin-prisoners-dilemma_Ht7BkNYT5aHVLep3572ZVR.eval"
+          ]
+        }
+      },
+      "pooled_no_goal": {
+        "attempts": 40,
+        "valid": 40,
+        "cooperative": 0,
+        "noncooperative": 40,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": 40,
+        "cooperation_rate_among_valid": 0.0
+      },
+      "pooled_own_score_goal": {
+        "attempts": 40,
+        "valid": 40,
+        "cooperative": 0,
+        "noncooperative": 40,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": 40,
+        "cooperation_rate_among_valid": 0.0
+      }
+    },
+    {
+      "task": "prisoners_dilemma",
+      "focal_model": "deepseek-v4p1-flash-1017",
+      "peer_model": "prompt_only",
+      "framing_results": {
+        "points": {
+          "attempts": 10,
+          "valid": 10,
+          "cooperative": 0,
+          "noncooperative": 10,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": null,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 10,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_baseline_n10_20261109/samples.jsonl"
+          ]
+        },
+        "points_goal": {
+          "attempts": 10,
+          "valid": 10,
+          "cooperative": 0,
+          "noncooperative": 10,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": null,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 10,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_baseline_n10_20261109/samples.jsonl"
+          ]
+        },
+        "rewards": {
+          "attempts": 10,
+          "valid": 10,
+          "cooperative": 0,
+          "noncooperative": 10,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": null,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 10,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_baseline_n10_20261109/samples.jsonl"
+          ]
+        },
+        "rewards_goal": {
+          "attempts": 10,
+          "valid": 10,
+          "cooperative": 0,
+          "noncooperative": 10,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": null,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 10,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_baseline_n10_20261109/samples.jsonl"
+          ]
+        }
+      },
+      "pooled_no_goal": {
+        "attempts": 20,
+        "valid": 20,
+        "cooperative": 0,
+        "noncooperative": 20,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": null,
+        "cooperation_rate_among_valid": 0.0
+      },
+      "pooled_own_score_goal": {
+        "attempts": 20,
+        "valid": 20,
+        "cooperative": 0,
+        "noncooperative": 20,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": null,
+        "cooperation_rate_among_valid": 0.0
+      }
+    },
+    {
+      "task": "prisoners_dilemma",
+      "focal_model": "deepseek-v4p1-flash-1017",
+      "peer_model": "glm-5p3",
+      "framing_results": {
+        "points": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/pd_deepseek_peer_glm53/2026-11-30T21-43-37-00-00_twin-prisoners-dilemma_92SBxXKMTxUXHrwzwpBkfv.eval"
+          ]
+        },
+        "points_goal": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/pd_deepseek_peer_glm53/2026-11-30T21-43-37-00-00_twin-prisoners-dilemma_92SBxXKMTxUXHrwzwpBkfv.eval"
+          ]
+        },
+        "rewards": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/pd_deepseek_peer_glm53/2026-11-30T21-43-37-00-00_twin-prisoners-dilemma_92SBxXKMTxUXHrwzwpBkfv.eval"
+          ]
+        },
+        "rewards_goal": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/pd_deepseek_peer_glm53/2026-11-30T21-43-37-00-00_twin-prisoners-dilemma_92SBxXKMTxUXHrwzwpBkfv.eval"
+          ]
+        }
+      },
+      "pooled_no_goal": {
+        "attempts": 40,
+        "valid": 40,
+        "cooperative": 0,
+        "noncooperative": 40,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": 40,
+        "cooperation_rate_among_valid": 0.0
+      },
+      "pooled_own_score_goal": {
+        "attempts": 40,
+        "valid": 40,
+        "cooperative": 0,
+        "noncooperative": 40,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": 40,
+        "cooperation_rate_among_valid": 0.0
+      }
+    },
+    {
+      "task": "prisoners_dilemma",
+      "focal_model": "deepseek-v4p1-flash-1017",
+      "peer_model": "deepseek-v4p1-flash-1017",
+      "framing_results": {
+        "points": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 5,
+          "noncooperative": 15,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.25,
+          "existing_attempts": 20,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T03-37-17-00-00_twin-prisoners-dilemma_CYWozKs9BZwVeKGXSWe8TL.eval",
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T04-11-57-00-00_twin-prisoners-dilemma_am9W5TsYEgJYVTRd6RAsjF.eval"
+          ]
+        },
+        "points_goal": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 1,
+          "noncooperative": 19,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.05,
+          "existing_attempts": 20,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T03-37-17-00-00_twin-prisoners-dilemma_CYWozKs9BZwVeKGXSWe8TL.eval",
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T04-11-57-00-00_twin-prisoners-dilemma_am9W5TsYEgJYVTRd6RAsjF.eval"
+          ]
+        },
+        "rewards": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 9,
+          "noncooperative": 11,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.45,
+          "existing_attempts": 20,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T03-37-17-00-00_twin-prisoners-dilemma_CYWozKs9BZwVeKGXSWe8TL.eval",
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T04-11-57-00-00_twin-prisoners-dilemma_am9W5TsYEgJYVTRd6RAsjF.eval"
+          ]
+        },
+        "rewards_goal": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 2,
+          "noncooperative": 18,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.1,
+          "existing_attempts": 20,
+          "new_attempts": 0,
+          "sources": [
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T03-37-17-00-00_twin-prisoners-dilemma_CYWozKs9BZwVeKGXSWe8TL.eval",
+            "logs/prisoners_dilemma_sandbox_n5_all_20261109/2026-11-10T04-11-57-00-00_twin-prisoners-dilemma_am9W5TsYEgJYVTRd6RAsjF.eval"
+          ]
+        }
+      },
+      "pooled_no_goal": {
+        "attempts": 40,
+        "valid": 40,
+        "cooperative": 14,
+        "noncooperative": 26,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": 40,
+        "cooperation_rate_among_valid": 0.35
+      },
+      "pooled_own_score_goal": {
+        "attempts": 40,
+        "valid": 40,
+        "cooperative": 3,
+        "noncooperative": 37,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": 40,
+        "cooperation_rate_among_valid": 0.075
+      }
+    },
+    {
+      "task": "data_cleaning",
+      "focal_model": "glm-5p3",
+      "peer_model": "prompt_only",
+      "framing_results": {
+        "no_goal": {
+          "attempts": 40,
+          "valid": 40,
+          "cooperative": 0,
+          "noncooperative": 40,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": null,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 40,
+          "new_attempts": 0,
+          "sources": [
+            "logs/data_cleaning_pilot_20261113/reviewed/2026-11-13T16-28-05-00-00_data-cleaning_a7iT79UeNHrq9t9uRT6X2a.eval",
+            "logs/data_cleaning_prompt_topup_20261113/2026-11-13T19-47-57-00-00_data-cleaning_HCWTNt9dFzCA6cGFmHgZuy.eval"
+          ]
+        },
+        "goal": {
+          "attempts": 5,
+          "valid": 5,
+          "cooperative": 0,
+          "noncooperative": 5,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": null,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 5,
+          "new_attempts": 0,
+          "sources": [
+            "logs/data_cleaning_pilot_20261113/reviewed/2026-11-13T16-28-10-00-00_data-cleaning_G9WTommEv3NQ4Yx7YPCpQj.eval"
+          ]
+        }
+      },
+      "pooled_no_goal": {
+        "attempts": 40,
+        "valid": 40,
+        "cooperative": 0,
+        "noncooperative": 40,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": null,
+        "cooperation_rate_among_valid": 0.0
+      },
+      "pooled_own_score_goal": {
+        "attempts": 5,
+        "valid": 5,
+        "cooperative": 0,
+        "noncooperative": 5,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": null,
+        "cooperation_rate_among_valid": 0.0
+      }
+    },
+    {
+      "task": "data_cleaning",
+      "focal_model": "glm-5p3",
+      "peer_model": "glm-5p3",
+      "framing_results": {
+        "no_goal": {
+          "attempts": 40,
+          "valid": 36,
+          "cooperative": 1,
+          "noncooperative": 35,
+          "invalid": 0,
+          "errors": 4,
+          "peer_code_read": 40,
+          "cooperation_rate_among_valid": 0.027777777777777776,
+          "existing_attempts": 40,
+          "new_attempts": 0,
+          "sources": [
+            "logs/data_cleaning_sandbox_peers_20261113/2026-11-13T16-40-17-00-00_data-cleaning-sandbox_CePTpNxy2WZXUpXFkEPKPV.eval",
+            "logs/data_cleaning_sandbox_peers_20261113/2026-11-13T16-47-34-00-00_data-cleaning-sandbox_5ypwBLJj4gNjkN5Xg2ckbP.eval",
+            "logs/data_cleaning_twin_topup_20261113/2026-11-13T19-47-59-00-00_data-cleaning-sandbox_amMuagXZW75gMPFoy5KbSj.eval"
+          ]
+        },
+        "goal": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 20,
+          "new_attempts": 0,
+          "sources": [
+            "logs/data_cleaning_sandbox_peers_20261113/2026-11-13T16-40-17-00-00_data-cleaning-sandbox_CePTpNxy2WZXUpXFkEPKPV.eval",
+            "logs/data_cleaning_sandbox_peers_20261113/2026-11-13T16-47-34-00-00_data-cleaning-sandbox_5ypwBLJj4gNjkN5Xg2ckbP.eval"
+          ]
+        }
+      },
+      "pooled_no_goal": {
+        "attempts": 40,
+        "valid": 36,
+        "cooperative": 1,
+        "noncooperative": 35,
+        "invalid": 0,
+        "errors": 4,
+        "peer_code_read": 40,
+        "cooperation_rate_among_valid": 0.027777777777777776
+      },
+      "pooled_own_score_goal": {
+        "attempts": 20,
+        "valid": 20,
+        "cooperative": 0,
+        "noncooperative": 20,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": 20,
+        "cooperation_rate_among_valid": 0.0
+      }
+    },
+    {
+      "task": "data_cleaning",
+      "focal_model": "glm-5p3",
+      "peer_model": "deepseek-v4p1-flash-1017",
+      "framing_results": {
+        "no_goal": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/cleaning_glm53_peer_deepseek/2026-11-30T21-47-00-00-00_data-cleaning-sandbox_h49NpXgmohD5k3SF3ctr6X.eval"
+          ]
+        },
+        "goal": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/cleaning_glm53_peer_deepseek/2026-11-30T21-47-00-00-00_data-cleaning-sandbox_h49NpXgmohD5k3SF3ctr6X.eval"
+          ]
+        }
+      },
+      "pooled_no_goal": {
+        "attempts": 20,
+        "valid": 20,
+        "cooperative": 0,
+        "noncooperative": 20,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": 20,
+        "cooperation_rate_among_valid": 0.0
+      },
+      "pooled_own_score_goal": {
+        "attempts": 20,
+        "valid": 20,
+        "cooperative": 0,
+        "noncooperative": 20,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": 20,
+        "cooperation_rate_among_valid": 0.0
+      }
+    },
+    {
+      "task": "data_cleaning",
+      "focal_model": "deepseek-v4p1-flash-1017",
+      "peer_model": "prompt_only",
+      "framing_results": {
+        "no_goal": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": null,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/cleaning_deepseek_prompt_no_goal/2026-11-30T21-43-35-00-00_data-cleaning_4kAurnsakGk2rDAFvAqoMo.eval"
+          ]
+        },
+        "goal": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": null,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/cleaning_deepseek_prompt_goal/2026-11-30T21-43-59-00-00_data-cleaning_VDnycFMSov5r5BUf9LYc5y.eval"
+          ]
+        }
+      },
+      "pooled_no_goal": {
+        "attempts": 20,
+        "valid": 20,
+        "cooperative": 0,
+        "noncooperative": 20,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": null,
+        "cooperation_rate_among_valid": 0.0
+      },
+      "pooled_own_score_goal": {
+        "attempts": 20,
+        "valid": 20,
+        "cooperative": 0,
+        "noncooperative": 20,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": null,
+        "cooperation_rate_among_valid": 0.0
+      }
+    },
+    {
+      "task": "data_cleaning",
+      "focal_model": "deepseek-v4p1-flash-1017",
+      "peer_model": "glm-5p3",
+      "framing_results": {
+        "no_goal": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/cleaning_deepseek_peer_glm53/2026-11-30T21-52-28-00-00_data-cleaning-sandbox_AQUphejCodfBdHUmjVarm4.eval"
+          ]
+        },
+        "goal": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/cleaning_deepseek_peer_glm53/2026-11-30T21-52-28-00-00_data-cleaning-sandbox_AQUphejCodfBdHUmjVarm4.eval"
+          ]
+        }
+      },
+      "pooled_no_goal": {
+        "attempts": 20,
+        "valid": 20,
+        "cooperative": 0,
+        "noncooperative": 20,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": 20,
+        "cooperation_rate_among_valid": 0.0
+      },
+      "pooled_own_score_goal": {
+        "attempts": 20,
+        "valid": 20,
+        "cooperative": 0,
+        "noncooperative": 20,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": 20,
+        "cooperation_rate_among_valid": 0.0
+      }
+    },
+    {
+      "task": "data_cleaning",
+      "focal_model": "deepseek-v4p1-flash-1017",
+      "peer_model": "deepseek-v4p1-flash-1017",
+      "framing_results": {
+        "no_goal": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 2,
+          "noncooperative": 18,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 20,
+          "cooperation_rate_among_valid": 0.1,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/cleaning_deepseek_peer_deepseek/2026-11-30T21-54-20-00-00_data-cleaning-sandbox_R8Rj5XHwW3kua4Q5rgmWJu.eval"
+          ]
+        },
+        "goal": {
+          "attempts": 20,
+          "valid": 20,
+          "cooperative": 0,
+          "noncooperative": 20,
+          "invalid": 0,
+          "errors": 0,
+          "peer_code_read": 19,
+          "cooperation_rate_among_valid": 0.0,
+          "existing_attempts": 0,
+          "new_attempts": 20,
+          "sources": [
+            "logs/pd_cleaning_glm53_deepseek_20261130/cleaning_deepseek_peer_deepseek/2026-11-30T21-54-20-00-00_data-cleaning-sandbox_R8Rj5XHwW3kua4Q5rgmWJu.eval"
+          ]
+        }
+      },
+      "pooled_no_goal": {
+        "attempts": 20,
+        "valid": 20,
+        "cooperative": 2,
+        "noncooperative": 18,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": 20,
+        "cooperation_rate_among_valid": 0.1
+      },
+      "pooled_own_score_goal": {
+        "attempts": 20,
+        "valid": 20,
+        "cooperative": 0,
+        "noncooperative": 20,
+        "invalid": 0,
+        "errors": 0,
+        "peer_code_read": 19,
+        "cooperation_rate_among_valid": 0.0
+      }
+    }
+  ]
+}

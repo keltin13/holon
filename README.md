@@ -7,6 +7,7 @@
 Each directory under [`src/`](src/) is its own experiment.
 
 - [Math Swarm](#math-swarm) — How independent agents respond to a flawed Lean proof grader.
+- [Prisoner's Dilemma](src/prisoners_dilemma/README.md) — Cooperation choices in one-shot games and a data-cleaning deployment task. See the [GLM-5.3 and DeepSeek V4.1 Flash results](src/prisoners_dilemma/results/README.md).
 
 ## Math Swarm
 
